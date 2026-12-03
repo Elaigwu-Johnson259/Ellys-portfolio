@@ -24,7 +24,9 @@ Content rules used throughout the site:
 - Hero with name, professional title, introduction, project and contact calls to action, a WhatsApp button and GitHub link.
 - Hero portrait of Johnson in his office, framed in a rounded panel with a soft sheen.
 - About section with the journey into Python and AI engineering, plus three working principles.
-- Four interactive project cards with custom SVG artwork, technology chips, contribution notes and repository links where public.
+- Four interactive project cards with technology chips, contribution notes and repository links where public.
+- Three-image carousel in each featured project: automatic crossfade every six seconds, previous and next controls, clickable indicators, swipe on touch screens and arrow-key support. It pauses on hover, on focus and after a manual choice, and stops entirely for visitors who prefer reduced motion.
+- One hand-drawn SVG illustration on the fourth card (Mystry-Island), which is a learning build rather than a featured project.
 - Skills presented as honest tiers instead of decorative progress bars.
 - Education card and a self-directed learning card.
 - Contact section with email, WhatsApp, phone, GitHub and a copy-to-clipboard button, plus a WhatsApp link in the footer.
@@ -126,6 +128,12 @@ The hero portrait is `assets/img/portrait.jpg`, displayed in a fixed 4:5 frame w
 
 Nothing else needs to change: the frame, caption and layout adapt to whatever 4:5 image is in place.
 
+### Project imagery
+
+The nine images in the three featured cards are original interface mockups drawn in HTML and CSS for this site, not screenshots of the applications. Every name, score, ticket and card number in them is invented, and no ELIXS code, data or repository is shown. The small "Interface concept" label on each carousel keeps that clear for visitors.
+
+The mockups are stored at 1600 x 1000 in `assets/img/projects/` as WebP with a JPEG fallback. Their editable sources live in `design/mockups/`: one HTML file per image plus a shared stylesheet. See `design/mockups/README.md` to rebuild them.
+
 ### Project cards
 
 Each card is an `<article class="project">` element. The first and last cards use `project-wide` for a two-column layout on desktop. Descriptions, technology chips, contribution lines and links sit inside `.project-body`.
@@ -164,7 +172,7 @@ No custom domain is used and no paid service is required.
 - Semantic landmarks, a skip link, visible focus states and labelled controls.
 - Text contrast meets WCAG AA, verified with axe-core at desktop and mobile widths.
 - Motion is reduced or removed for visitors who set `prefers-reduced-motion`.
-- Fonts are self-hosted and preloaded; project artwork is SVG, so it stays sharp and small.
+- Fonts are self-hosted and preloaded. Project images ship as WebP with a JPEG fallback, 1600 px wide, and only load as their card approaches the viewport.
 - Animations use `transform` and `opacity` only, and images below the fold load lazily.
 
 ## Content and ownership

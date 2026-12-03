@@ -173,4 +173,119 @@
       document.body.removeChild(ta);
     }
   }
+  /* ---------- project galleries ---------- */
+  var galleries = [].slice.call(document.querySelectorAll('[data-gallery]'));
+  var DWELL = 6000;      /* time each image stays before the next one */
+  var RESUME = 12000;    /* pause after a manual choice before autoplay resumes */
+
+  galleries.forEach(function (root) {
+    var slides = [].slice.call(root.querySelectorAll('[data-slide]'));
+    var dots = [].slice.call(root.querySelectorAll('[data-dot]'));
+    var prev = root.querySelector('[data-prev]');
+    var next = root.querySelector('[data-next]');
+    if (slides.length < 2) return;
+
+    var index = 0;
+    var timer = null;
+    var held = false;
+    var visible = true;
+    var resumeAt = 0;
+
+    function paint(dir) {
+      root.style.setProperty('--dir', String(dir || 1));
+      slides.forEach(function (slide, i) {
+        var on = i === index;
+        slide.classList.toggle('is-active', on);
+        slide.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      dots.forEach(function (dot, i) {
+        var on = i === index;
+        dot.classList.toggle('is-on', on);
+        dot.setAttribute('aria-selected', on ? 'true' : 'false');
+        dot.tabIndex = on ? 0 : -1;
+      });
+    }
+
+    function tick() {
+      if (held || !visible || reduceMotion) return;
+      if (Date.now() < resumeAt) return;
+      go(index + 1, 1);
+    }
+
+    function schedule() {
+      window.clearInterval(timer);
+      if (reduceMotion) return;
+      timer = window.setInterval(tick, DWELL);
+    }
+
+    function go(target, dir) {
+      var total = slides.length;
+      var wanted = ((target % total) + total) % total;
+      if (wanted === index) return;
+      index = wanted;
+      paint(dir || 1);
+      schedule();
+    }
+
+    function choose(target, dir) {
+      resumeAt = Date.now() + RESUME;
+      go(target, dir);
+    }
+
+    if (prev) prev.addEventListener('click', function () { choose(index - 1, -1); });
+    if (next) next.addEventListener('click', function () { choose(index + 1, 1); });
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () { choose(i, i > index ? 1 : -1); });
+    });
+
+    root.addEventListener('mouseenter', function () { held = true; });
+    root.addEventListener('mouseleave', function () { held = false; });
+    root.addEventListener('focusin', function () { held = true; });
+    root.addEventListener('focusout', function (event) {
+      if (!root.contains(event.relatedTarget)) held = false;
+    });
+
+    root.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight') { event.preventDefault(); choose(index + 1, 1); }
+      else if (event.key === 'ArrowLeft') { event.preventDefault(); choose(index - 1, -1); }
+    });
+
+    var startX = null;
+    var startY = null;
+    root.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'mouse') return;
+      startX = event.clientX;
+      startY = event.clientY;
+      held = true;
+    });
+    root.addEventListener('pointerup', function (event) {
+      if (startX === null) return;
+      var dx = event.clientX - startX;
+      var dy = event.clientY - startY;
+      startX = null;
+      held = false;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        choose(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      }
+    });
+    root.addEventListener('pointercancel', function () { startX = null; held = false; });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          visible = entry.isIntersecting;
+          if (visible) schedule();
+          else window.clearInterval(timer);
+        });
+      }, { threshold: 0.35 }).observe(root);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) window.clearInterval(timer);
+      else schedule();
+    });
+
+    paint(1);
+    schedule();
+  });
 })();

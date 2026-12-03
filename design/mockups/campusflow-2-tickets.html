@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CampusFlow — ticket management</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+.score{display:inline-flex;align-items:center;gap:8px}
+.score b{font-family:'Space Grotesk',sans-serif;font-size:14.5px;color:#e9eefb}
+.meter{width:74px;height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;color:#dce6ff;
+  background:linear-gradient(150deg,#1d2b4d,#2a3a63);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+td.ttl{color:#fff;font-weight:600}
+td.ttl span{display:block;font-weight:400;font-size:12px;color:var(--dim);margin-top:3px}
+</style></head><body>
+<div class="screen">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M4 12h13M4 17h7"/><path d="M17 5l3 2-3 2M19 14l-3 2 3 2"/></svg></div>
+      <div><div class="brand-name">CampusFlow</div><div class="brand-sub">IT helpdesk</div></div></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Overview</div>
+    <div class="nav-item on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg>Tickets</div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h6v14H4zM14 5h6v8h-6z"/></svg>Workflow</div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-5.6 6.5-5.6s6.5 2 6.5 5.6"/><circle cx="18" cy="9" r="2.6"/></svg>Team</div>
+    <div class="side-foot"><div class="avatar">TA</div><div class="who">T. Adaji<span>Support lead</span></div></div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div><div class="page-title">Tickets</div><div class="page-sub">Ranked by priority, then by when they were reported</div></div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Search tickets</div>
+        <div class="btn ghost">Filter</div>
+      </div>
+    </div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+      <div class="panel-head">
+        <div style="display:flex;gap:9px">
+          <span class="chip info"><i></i>All 35</span><span class="chip wait"><i></i>Pending 24</span><span class="chip violet"><i></i>In progress 11</span><span class="chip ok"><i></i>Resolved</span>
+        </div>
+        <div class="panel-note">Priority = urgency + people affected</div>
+      </div>
+      <div style="padding:14px 22px 22px">
+        <table>
+          <thead><tr><th>Ticket</th><th>Reported by</th><th>Priority</th><th>Status</th><th>Assignee</th><th>Updated</th></tr></thead>
+          <tbody>
+            <tr><td class="ttl">Projector not powering on in LT-2<span>#CF-1042 · AV equipment · 42 affected</span></td><td>A. Nwosu</td>
+              <td><span class="score"><b>92</b><span class="meter"><i style="width:92%;background:linear-gradient(90deg,#f2555a,#f5b544)"></i></span></span></td>
+              <td><span class="chip stop"><i></i>High</span></td><td><div class="av">TA</div></td><td class="mono">12m ago</td></tr>
+            <tr><td class="ttl">No internet at the library annex<span>#CF-1039 · Network · 28 affected</span></td><td>I. Sule</td>
+              <td><span class="score"><b>81</b><span class="meter"><i style="width:81%;background:linear-gradient(90deg,#f2555a,#f5b544)"></i></span></span></td>
+              <td><span class="chip stop"><i></i>High</span></td><td><div class="av">OE</div></td><td class="mono">48m ago</td></tr>
+            <tr><td class="ttl">Lab workstations running very slowly<span>#CF-1035 · Hardware · 19 affected</span></td><td>F. Yusuf</td>
+              <td><span class="score"><b>64</b><span class="meter"><i style="width:64%;background:linear-gradient(90deg,#f5b544,#8b5cf6)"></i></span></span></td>
+              <td><span class="chip wait"><i></i>Medium</span></td><td><div class="av">TA</div></td><td class="mono">2h ago</td></tr>
+            <tr><td class="ttl">Printer queue stuck in the admin block<span>#CF-1031 · Peripherals · 6 affected</span></td><td>C. Balogun</td>
+              <td><span class="score"><b>47</b><span class="meter"><i style="width:47%;background:linear-gradient(90deg,#f5b544,#8b5cf6)"></i></span></span></td>
+              <td><span class="chip wait"><i></i>Medium</span></td><td><div class="av">OE</div></td><td class="mono">3h ago</td></tr>
+            <tr><td class="ttl">Student portal password reset request<span>#CF-1028 · Accounts · 1 affected</span></td><td>Z. Aliyu</td>
+              <td><span class="score"><b>22</b><span class="meter"><i style="width:22%;background:linear-gradient(90deg,#38bdf8,#3d7bff)"></i></span></span></td>
+              <td><span class="chip info"><i></i>Low</span></td><td><div class="av">TA</div></td><td class="mono">5h ago</td></tr>
+            <tr><td class="ttl">Smartboard audio cuts out in LT-1<span>#CF-1024 · AV equipment · 11 affected</span></td><td>E. Obi</td>
+              <td><span class="score"><b>53</b><span class="meter"><i style="width:53%;background:linear-gradient(90deg,#f5b544,#8b5cf6)"></i></span></span></td>
+              <td><span class="chip violet"><i></i>In progress</span></td><td><div class="av">OE</div></td><td class="mono">Yesterday</td></tr>
+            <tr><td class="ttl">Wi-Fi drops in the hostel common room<span>#CF-1019 · Network · 24 affected</span></td><td>M. Danjuma</td>
+              <td><span class="score"><b>76</b><span class="meter"><i style="width:76%;background:linear-gradient(90deg,#f2555a,#f5b544)"></i></span></span></td>
+              <td><span class="chip violet"><i></i>In progress</span></td><td><div class="av">TA</div></td><td class="mono">Yesterday</td></tr>
+            <tr><td class="ttl">Reinstall the lab image on PC-14<span>#CF-1012 · Hardware · 1 affected</span></td><td>B. Musa</td>
+              <td><span class="score"><b>18</b><span class="meter"><i style="width:18%;background:linear-gradient(90deg,#38bdf8,#3d7bff)"></i></span></span></td>
+              <td><span class="chip ok"><i></i>Resolved</span></td><td><div class="av">OE</div></td><td class="mono">2 days ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+</body></html>

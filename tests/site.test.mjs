@@ -13,7 +13,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
+import { readFile, access, stat } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -167,6 +167,43 @@ test('the WhatsApp contact is wired correctly', async () => {
     assert.match(a, /target="_blank"/, 'WhatsApp link should open without leaving the site');
     assert.match(a, /rel="noopener noreferrer"/, 'WhatsApp link needs rel="noopener noreferrer"');
   }
+});
+
+test('each featured project presents three images with working controls', async () => {
+  const html = await read('index.html');
+  const galleries = [...html.matchAll(/<div class="gallery"[\s\S]*?<\/div>\s*<\/div>/g)].map((m) => m[0]);
+  assert.equal(galleries.length, 3, 'expected three project galleries');
+
+  const used = new Set();
+  for (const gallery of galleries) {
+    const slides = [...gallery.matchAll(/data-slide/g)];
+    assert.equal(slides.length, 3, 'each gallery needs three slides');
+    assert.equal([...gallery.matchAll(/data-dot="/g)].length, 3, 'each gallery needs three indicators');
+    assert.match(gallery, /data-prev/, 'missing previous control');
+    assert.match(gallery, /data-next/, 'missing next control');
+
+    const webp = [...gallery.matchAll(/<source srcset="assets\/img\/projects\/([a-z-]+)\.webp" type="image\/webp">/g)].map((m) => m[1]);
+    const jpg = [...gallery.matchAll(/<img src="assets\/img\/projects\/([a-z-]+)\.jpg"/g)].map((m) => m[1]);
+    assert.equal(webp.length, 3, 'every slide needs a WebP source');
+    assert.deepEqual(webp, jpg, 'each slide needs a JPEG fallback matching its WebP');
+
+    for (const name of webp) {
+      assert.equal(used.has(name), false, `image used twice: ${name}`);
+      used.add(name);
+      for (const ext of ['webp', 'jpg']) {
+        const file = join(ROOT, 'assets/img/projects', `${name}.${ext}`);
+        await access(file);
+        const { size } = await stat(file);
+        assert.ok(size > 8000, `image looks empty: ${name}.${ext}`);
+      }
+    }
+  }
+  assert.equal(used.size, 9, 'expected nine distinct project images');
+
+  const alts = [...html.matchAll(/<img src="assets\/img\/projects\/[^"]+" alt="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(alts.length, 9, 'every project image needs alt text');
+  assert.equal(new Set(alts).size, 9, 'alt text should describe each image separately');
+  for (const alt of alts) assert.ok(alt.length > 40, `alt text too thin: ${alt}`);
 });
 
 test('no credentials or secrets are committed', async () => {

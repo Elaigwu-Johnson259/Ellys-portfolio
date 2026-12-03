@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ELIXS — terminal report sheet</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+.shot{width:1800px;height:1125px;display:grid;place-items:center;overflow:hidden;position:relative;
+  background:radial-gradient(1000px 700px at 50% 35%,rgba(61,123,255,.16),transparent 62%),
+             radial-gradient(900px 600px at 85% 90%,rgba(139,92,246,.16),transparent 60%),
+             linear-gradient(160deg,#080e1c,#060a13 72%)}
+.sheet{width:1180px;height:880px;padding:38px 46px;border-radius:10px;color:#14203c;position:relative;
+  background:linear-gradient(168deg,#ffffff,#f7f8fc 60%,#eef1f8);
+  box-shadow:0 60px 110px -50px rgba(0,0,0,.95),0 1px 0 #fff inset;transform:rotate(-1.6deg)}
+.frame{position:absolute;inset:18px;border:1px solid rgba(20,40,90,.16);border-radius:6px;pointer-events:none}
+.frame:after{content:'';position:absolute;inset:6px;border:1px solid rgba(20,40,90,.08);border-radius:3px}
+.head{display:flex;align-items:center;gap:22px;padding-bottom:20px;border-bottom:2px solid #14203c}
+.crest{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex:0 0 76px;
+  background:linear-gradient(150deg,#1d3f8f,#2f6bff);color:#fff;box-shadow:0 10px 22px -12px rgba(20,50,120,.8)}
+.crest svg{width:40px;height:40px}
+.school{font-family:'Space Grotesk',sans-serif;font-size:31px;font-weight:700;letter-spacing:-.01em;line-height:1}
+.school-sub{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#5d6b8a;margin-top:7px}
+.doc{margin-left:auto;text-align:right}
+.doc b{display:block;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;color:#1d3f8f}
+.doc span{display:block;font-size:12px;color:#6b7897;margin-top:5px;letter-spacing:.06em}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0 18px}
+.who div span{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7a86a3}
+.who div b{display:block;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;margin-top:4px;color:#101a33}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:#14203c;color:#fff;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:11px 12px;text-align:left;font-weight:600}
+thead th.num{text-align:right}
+tbody td{padding:9px 12px;border-bottom:1px solid rgba(20,40,90,.12);color:#26324e}
+tbody td.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even){background:rgba(20,40,90,.032)}
+.g{display:inline-grid;place-items:center;width:26px;height:22px;border-radius:5px;font-size:12px;font-weight:700}
+.g.a{background:#dff3e6;color:#1a7a45}.g.b{background:#e2ecff;color:#1d4fa8}
+.g.c{background:#fdf0d5;color:#8a5a08}.g.d{background:#fde3e3;color:#a12a2a}
+.foot{display:flex;align-items:flex-end;gap:26px;margin-top:18px}
+.totals{display:flex;gap:34px}
+.totals div span{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7a86a3}
+.totals div b{display:block;font-family:'Space Grotesk',sans-serif;font-size:21px;margin-top:3px;color:#101a33}
+.sig{margin-left:auto;text-align:center}
+.sig .line{width:210px;border-top:1px solid #14203c;margin-bottom:7px}
+.sig span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6b7897}
+.stamp{position:absolute;right:56px;bottom:96px;width:150px;height:150px;border-radius:50%;
+  border:2px dashed rgba(29,63,143,.45);display:grid;place-items:center;transform:rotate(-13deg);opacity:.9}
+.stamp div{text-align:center;color:rgba(29,63,143,.75);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+.stamp b{display:block;font-family:'Space Grotesk',sans-serif;font-size:15px;letter-spacing:.04em;margin:3px 0}
+.key{position:absolute;left:46px;bottom:26px;font-size:10px;letter-spacing:.1em;color:#7a86a3;text-transform:uppercase}
+.caption{position:absolute;left:60px;bottom:40px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(150,170,205,.45)}
+</style></head><body>
+<div class="shot">
+  <div class="sheet">
+    <div class="frame"></div>
+    <div class="head">
+      <div class="crest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.6-7 9.5-4.1-1.9-7-5.3-7-9.5V6l7-3z"/><path d="M8.6 12h6.8M12 8.6v6.8"/></svg></div>
+      <div><div class="school">Greenfield College</div><div class="school-sub">Otukpo · Benue State · Est. 1998</div></div>
+      <div class="doc"><b>Terminal Report Sheet</b><span>First Term · 2025 / 2026 session</span></div>
+    </div>
+    <div class="who">
+      <div><span>Student</span><b>Chinedu O. Balogun</b></div>
+      <div><span>Class</span><b>JSS 2A</b></div>
+      <div><span>Position in class</span><b>3rd of 42</b></div>
+      <div><span>Attendance</span><b>108 / 112 days</b></div>
+    </div>
+    <table>
+      <thead><tr><th>Subject</th><th class="num">C.A. (40)</th><th class="num">Exam (60)</th><th class="num">Total</th><th>Grade</th><th>Remark</th></tr></thead>
+      <tbody>
+        <tr><td>Mathematics</td><td class="num">38</td><td class="num">52</td><td class="num"><b>90</b></td><td><span class="g a">A</span></td><td>Excellent</td></tr>
+        <tr><td>English Language</td><td class="num">34</td><td class="num">48</td><td class="num"><b>82</b></td><td><span class="g a">A</span></td><td>Very good</td></tr>
+        <tr><td>Basic Science</td><td class="num">36</td><td class="num">45</td><td class="num"><b>81</b></td><td><span class="g a">A</span></td><td>Very good</td></tr>
+        <tr><td>Social Studies</td><td class="num">33</td><td class="num">41</td><td class="num"><b>74</b></td><td><span class="g b">B</span></td><td>Good</td></tr>
+        <tr><td>Civic Education</td><td class="num">37</td><td class="num">44</td><td class="num"><b>81</b></td><td><span class="g a">A</span></td><td>Very good</td></tr>
+        <tr><td>Computer Studies</td><td class="num">39</td><td class="num">50</td><td class="num"><b>89</b></td><td><span class="g a">A</span></td><td>Excellent</td></tr>
+        <tr><td>Agricultural Science</td><td class="num">31</td><td class="num">38</td><td class="num"><b>69</b></td><td><span class="g b">B</span></td><td>Good</td></tr>
+        <tr><td>Business Studies</td><td class="num">35</td><td class="num">42</td><td class="num"><b>77</b></td><td><span class="g a">A</span></td><td>Very good</td></tr>
+      </tbody>
+    </table>
+    <div class="foot">
+      <div class="totals">
+        <div><span>Total score</span><b>643 / 800</b></div>
+        <div><span>Average</span><b>80.4%</b></div>
+        <div><span>Overall grade</span><b>A</b></div>
+      </div>
+      <div class="sig"><div class="line"></div><span>Principal</span></div>
+    </div>
+    <div class="stamp"><div>Greenfield College<b>VERIFIED</b>results office</div></div>
+    <div class="key">A 75–100 · B 65–74 · C 55–64 · D 45–54 · F below 45</div>
+  </div>
+  <div class="caption">ELIXS · sample report sheet, fictional student</div>
+</div>
+</body></html>
