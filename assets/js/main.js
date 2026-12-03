@@ -33,6 +33,57 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ---------- theme ---------- */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  var THEME_KEY = 'theme';
+  var schemeLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function currentTheme() {
+    return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function paintTheme(theme, animate) {
+    if (animate && !reduceMotion) {
+      root.classList.add('theme-switching');
+      window.setTimeout(function () { root.classList.remove('theme-switching'); }, 520);
+    }
+    root.setAttribute('data-theme', theme);
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f4f7fd' : '#05070d');
+    if (themeBtn) {
+      var label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label);
+    }
+  }
+
+  function storedTheme() {
+    try {
+      var saved = localStorage.getItem(THEME_KEY);
+      return saved === 'light' || saved === 'dark' ? saved : null;
+    } catch (e) { return null; }
+  }
+
+  paintTheme(currentTheme(), false);
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = currentTheme() === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      paintTheme(next, true);
+    });
+  }
+
+  if (schemeLight) {
+    var onSchemeChange = function (event) {
+      if (storedTheme()) return;
+      paintTheme(event.matches ? 'light' : 'dark', true);
+    };
+    if (schemeLight.addEventListener) schemeLight.addEventListener('change', onSchemeChange);
+    else if (schemeLight.addListener) schemeLight.addListener(onSchemeChange);
+  }
+
   /* ---------- mobile menu ---------- */
   function setMenu(open) {
     if (!menu || !toggle) return;

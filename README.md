@@ -24,6 +24,7 @@ Content rules used throughout the site:
 - Hero with name, professional title, introduction, project and contact calls to action, a WhatsApp button and GitHub link.
 - Hero portrait of Johnson in his office, framed in a rounded panel with a soft sheen.
 - About section with the journey into Python and AI engineering, plus three working principles.
+- Dark and light themes with a sun/moon switch in the navigation, remembered between visits.
 - Four interactive project cards with technology chips, contribution notes and repository links where public.
 - Three-image carousel in each featured project: automatic crossfade every six seconds, previous and next controls, clickable indicators, swipe on touch screens and arrow-key support. It pauses on hover, on focus and after a manual choice, and stops entirely for visitors who prefer reduced motion.
 - One hand-drawn SVG illustration on the fourth card (Mystry-Island), which is a learning build rather than a featured project.
@@ -152,6 +153,24 @@ Each card is an `<article class="project">` element. The first and last cards us
 
 Update `index.html` `<head>` and `sitemap.xml` together if the site ever moves. The canonical URL, Open Graph tags, Twitter tags and JSON-LD `url` field all point at the live address.
 
+## Themes
+
+The site ships two palettes and switches between them without a page load.
+
+**How it works.** Every colour is a custom property declared once in `:root` (dark) and overridden in `[data-theme="light"]`. No rule outside those two blocks knows what colour it is drawing, so adding a section means using tokens, not hex values.
+
+**Which theme a visitor sees.**
+
+1. An explicit choice is read from `localStorage` under the key `theme` (`light` or `dark`) and wins.
+2. With no stored choice, the device preference decides: `prefers-color-scheme: light` gives the light theme, anything else gives dark. Dark is the default and the fallback.
+3. Clicking the sun/moon button in the navigation saves the choice and updates the `theme-color` meta tag for the browser chrome.
+
+The inline script in `<head>` runs before the stylesheet, so the correct palette paints on the first frame instead of flashing dark then light. The switch cross-fades colours for 450ms and skips that animation under `prefers-reduced-motion`.
+
+**To make dark the default even on light devices,** delete the `else if` branch of the inline script in `index.html` and the `schemeLight` listener in `assets/js/main.js`.
+
+**To change a colour,** edit the token in both blocks. `npm test` fails if the light block defines a token that `:root` does not, or if either block is missing one of the core tokens.
+
 ## Testing
 
 ```bash
@@ -178,6 +197,8 @@ Because this is a project site rather than a `username.github.io` site, it is se
 No custom domain is used and no paid service is required.
 
 ## Accessibility and performance
+
+Both palettes were measured against WCAG AA: every text element clears 4.5:1 (3:1 for large text), including the badges, chips, footer meta and the ghost buttons. `color-scheme` is declared per theme so form controls and scrollbars follow it.
 
 - Semantic landmarks, a skip link, visible focus states and labelled controls.
 - Text contrast meets WCAG AA, verified with axe-core at desktop and mobile widths.

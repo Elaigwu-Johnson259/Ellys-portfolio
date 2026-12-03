@@ -263,3 +263,61 @@ test('the published content stays honest', async () => {
   // ELIXS is private: it must never link to a repository
   assert.equal(/acadex-school-management/.test(html), false, 'private ELIXS repository name leaked');
 });
+
+test('the theme switch is wired for both themes', async () => {
+  const html = await read('index.html');
+  const css = await read('assets/css/styles.css');
+  const js = await read('assets/js/main.js');
+
+  // The control exists, is a real button, and starts with a useful label.
+  assert.match(html, /id="themeToggle"/, 'theme toggle button is missing');
+  assert.match(html, /<button class="theme-toggle"[^>]*type="button"/, 'theme toggle must be a button');
+  assert.match(html, /id="themeToggle"[^>]*aria-label="[^"]+"/, 'theme toggle needs an accessible name');
+
+  // The stored choice is applied before first paint, so the page never flashes
+  // the wrong palette. The inline script must come before the stylesheet.
+  const scriptAt = html.indexOf("localStorage.getItem('theme')");
+  const styleAt = html.indexOf('assets/css/styles.css');
+  assert.ok(scriptAt > -1, 'no first-paint theme script in index.html');
+  assert.ok(styleAt > -1, 'stylesheet link is missing');
+  assert.ok(scriptAt < styleAt, 'the theme script must run before the stylesheet');
+  assert.match(html, /prefers-color-scheme: light/, 'device colour preference is not read');
+
+  // Dark stays the default palette and the light one only overrides tokens.
+  assert.match(css, /:root \{\n  color-scheme: dark;/, 'dark is not the default palette');
+  assert.match(css, /\[data-theme="light"\] \{/, 'no light theme block');
+
+  // Persistence and the live label update.
+  assert.match(js, /localStorage\.setItem\(THEME_KEY, next\)/, 'theme choice is not saved');
+  assert.match(js, /root\.setAttribute\('data-theme', theme\)/, 'theme is not applied to the document');
+  assert.match(js, /Switch to (light|dark) theme/, 'toggle label is not updated');
+});
+
+test('both palettes define the same colour tokens', async () => {
+  const css = await read('assets/css/styles.css');
+  const block = (selector) => {
+    const start = css.indexOf(selector);
+    assert.ok(start > -1, `${selector} not found`);
+    const open = css.indexOf('{', start);
+    const close = css.indexOf('\n}', open);
+    return css.slice(open, close);
+  };
+  const names = (text) => new Set([...text.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]));
+
+  const dark = names(block(':root {'));
+  const light = names(block('[data-theme="light"] {'));
+
+  const required = [
+    '--bg', '--bg-soft', '--bg-lift', '--text', '--text-dim', '--muted', '--heading',
+    '--line', '--line-strong', '--hairline', '--card', '--nav-bg', '--footer-bg',
+    '--contact-item-bg', '--frame-bg', '--frame-border', '--blue', '--blue-soft',
+    '--violet', '--violet-soft', '--grad-text', '--orb-a', '--orb-b', '--shadow-primary'
+  ];
+  for (const token of required) {
+    assert.ok(dark.has(token), `dark palette is missing ${token}`);
+    assert.ok(light.has(token), `light palette is missing ${token}`);
+  }
+  for (const token of light) {
+    assert.ok(dark.has(token), `light palette defines ${token}, which dark does not have`);
+  }
+});
