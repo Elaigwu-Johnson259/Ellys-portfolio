@@ -175,7 +175,7 @@
   }
   /* ---------- project galleries ---------- */
   var galleries = [].slice.call(document.querySelectorAll('[data-gallery]'));
-  var DWELL = 6000;      /* time each image stays before the next one */
+  var DWELL = 3000;      /* time each image stays before the next one */
   var RESUME = 12000;    /* pause after a manual choice before autoplay resumes */
 
   galleries.forEach(function (root) {

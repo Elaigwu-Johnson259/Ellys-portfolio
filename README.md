@@ -130,9 +130,19 @@ Nothing else needs to change: the frame, caption and layout adapt to whatever 4:
 
 ### Project imagery
 
-The nine images in the three featured cards are original interface mockups drawn in HTML and CSS for this site, not screenshots of the applications. Every name, score, ticket and card number in them is invented, and no ELIXS code, data or repository is shown. The small "Interface concept" label on each carousel keeps that clear for visitors.
+Each featured card shows one image at a time and rotates through three every three seconds. Two of the three images per project are original interface mockups drawn in HTML and CSS for this site; the third is a licensed stock photograph of a person using a system like it.
 
-The mockups are stored at 1600 x 1000 in `assets/img/projects/` as WebP with a JPEG fallback. Their editable sources live in `design/mockups/`: one HTML file per image plus a shared stylesheet. See `design/mockups/README.md` to rebuild them.
+**Interface mockups** are not screenshots of the applications. Every name, score, ticket and card number in them is invented, and no ELIXS code, data or repository is shown. They carry a small "Interface concept" label.
+
+**Photographs** come from Pexels under the [Pexels License](https://www.pexels.com/license/): free to use and modify, no attribution required, no selling unaltered copies. Each one carries a "Stock photograph" label, and the people in them are models, not users of these projects.
+
+| Project | Photograph | Source |
+| --- | --- | --- |
+| CampusAccessCard | A student holding up a campus ID badge in a school hallway | [Pexels 26224976](https://www.pexels.com/photo/26224976/) |
+| ELIXS | A teacher and a student reviewing work together on a computer | [Pexels 8199610](https://www.pexels.com/photo/8199610/) |
+| CampusFlow | A support agent working through requests at a computer | [Pexels 3966786](https://www.pexels.com/photo/3966786/) |
+
+All nine images are stored at 1600 x 1000 in `assets/img/projects/` as WebP with a JPEG fallback, cropped to a 16:10 frame and saved without EXIF metadata. The mockup sources live in `design/mockups/`: one HTML file per image plus a shared stylesheet. See `design/mockups/README.md` to rebuild them.
 
 ### Project cards
 

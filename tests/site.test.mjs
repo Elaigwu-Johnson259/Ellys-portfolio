@@ -206,6 +206,25 @@ test('each featured project presents three images with working controls', async 
   for (const alt of alts) assert.ok(alt.length > 40, `alt text too thin: ${alt}`);
 });
 
+test('each featured project includes a human-action photograph', async () => {
+  const html = await read('index.html');
+  const photos = [...html.matchAll(/projects\/([a-z-]+)-photo\.webp/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(photos)].sort(), ['campusaccesscard', 'campusflow', 'elixs']);
+  assert.equal(html.split('>Stock photograph<').length - 1, 3, 'each photograph slide needs its credit label');
+  const alts = [...html.matchAll(/<img[^>]+src="assets\/img\/projects\/[a-z-]+-photo\.jpg"[^>]+alt="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(alts.length, 3, 'every photograph needs alt text');
+  for (const alt of alts) {
+    assert.match(alt, /^Stock photograph of a /, 'photograph alt text should say what the person is doing');
+    assert.ok(alt.length > 40, 'photograph alt text is too vague');
+  }
+});
+
+test('the carousel advances every three seconds', async () => {
+  const js = await read('assets/js/main.js');
+  assert.match(js, /var DWELL = 3000;/, 'the dwell time should be three seconds');
+  assert.match(js, /prefers-reduced-motion/, 'reduced motion should still be honoured');
+});
+
 test('no credentials or secrets are committed', async () => {
   const patterns = [
     /sk-[A-Za-z0-9]{16,}/,

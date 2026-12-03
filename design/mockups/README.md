@@ -1,20 +1,17 @@
 # Project mockups
 
-The nine images in the Projects section are original interface mockups, drawn in HTML and CSS for this portfolio. They are not screenshots of the applications, and every name, score, ticket number and card holder in them is invented.
+Six of the nine images in the Projects section are original interface mockups, drawn in HTML and CSS for this portfolio. The third image in each carousel is a licensed stock photograph, credited in the main README. They are not screenshots of the applications, and every name, score, ticket number and card holder in them is invented.
 
 | File | Project | Shows |
 | --- | --- | --- |
 | `campusaccesscard-1-card.html` | CampusAccessCard | A student access card, with a fictional holder and barcode |
 | `campusaccesscard-2-manage.html` | CampusAccessCard | The card management screen, with active, pending and revoked cards |
-| `campusaccesscard-3-verify.html` | CampusAccessCard | The verification screen, with an access-granted result and a check log |
 | `elixs-1-report-card.html` | ELIXS | A terminal report sheet with subject scores, grades and a term average |
 | `elixs-2-results.html` | ELIXS | A results table with continuous assessment, exam scores, totals and class averages |
-| `elixs-3-dashboard.html` | ELIXS | A results dashboard with grade distribution and per-class approval progress |
 | `campusflow-1-dashboard.html` | CampusFlow | A support overview with ticket counts, a weekly chart and an SLA gauge |
 | `campusflow-2-tickets.html` | CampusFlow | A ticket list ranked by computed priority, with status and assignee |
-| `campusflow-3-workflow.html` | CampusFlow | A workflow board with pending, in progress and resolved columns |
 
-`_shared.css` holds the palette, type scale and components shared by all nine.
+`_shared.css` holds the palette, type scale and components shared by all six.
 
 ## Rebuilding the images
 
