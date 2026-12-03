@@ -143,9 +143,29 @@ test('the site is self-contained', async () => {
     .filter((url) => !url.includes('elaigwu-johnson259.github.io'));
   for (const url of remote) {
     assert.ok(
-      /^https:\/\/github\.com\//.test(url),
+      /^https:\/\/github\.com\//.test(url) || /^https:\/\/wa\.me\/\d{8,15}/.test(url),
       `unexpected external dependency: ${url}`
     );
+  }
+});
+
+test('the WhatsApp contact is wired correctly', async () => {
+  const html = await read('index.html');
+  const links = [...html.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)].map((m) => m[1]);
+  assert.equal(links.length, 3, 'WhatsApp should appear in the hero, contact section and footer');
+  for (const link of links) {
+    assert.match(link, /^https:\/\/wa\.me\/2348141832100\?text=/, 'wrong number or missing prefilled message');
+    const text = decodeURIComponent(link.split('?text=')[1]);
+    assert.equal(
+      text,
+      'Hello Johnson, I visited your portfolio and would like to discuss an opportunity with you.',
+      'prefilled message does not match'
+    );
+  }
+  const anchors = [...html.matchAll(/<a[^>]*href="https:\/\/wa\.me\/[^"]*"[^>]*>/g)].map((m) => m[0]);
+  for (const a of anchors) {
+    assert.match(a, /target="_blank"/, 'WhatsApp link should open without leaving the site');
+    assert.match(a, /rel="noopener noreferrer"/, 'WhatsApp link needs rel="noopener noreferrer"');
   }
 });
 

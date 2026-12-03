@@ -21,13 +21,13 @@ Content rules used throughout the site:
 
 ## Features
 
-- Hero with name, professional title, introduction, project and contact calls to action, and GitHub link.
+- Hero with name, professional title, introduction, project and contact calls to action, a WhatsApp button and GitHub link.
 - Hero portrait of Johnson in his office, framed in a rounded panel with a soft sheen.
 - About section with the journey into Python and AI engineering, plus three working principles.
 - Four interactive project cards with custom SVG artwork, technology chips, contribution notes and repository links where public.
 - Skills presented as honest tiers instead of decorative progress bars.
 - Education card and a self-directed learning card.
-- Contact section with email, phone, GitHub and a copy-to-clipboard button.
+- Contact section with email, WhatsApp, phone, GitHub and a copy-to-clipboard button, plus a WhatsApp link in the footer.
 - Sticky navigation with scroll progress, active section tracking, and a full-screen mobile menu.
 - Entrance animations, card tilt and hover states, all disabled automatically for visitors who prefer reduced motion.
 - Styled 404 page, `robots.txt`, `sitemap.xml`, Open Graph and Twitter metadata, and JSON-LD `Person` structured data.
@@ -111,6 +111,10 @@ python3 -m http.server 5173
 ## Editing content
 
 All copy lives in `index.html`, in clearly separated `<section>` blocks: `#home`, `#about`, `#projects`, `#skills`, `#education`, `#contact`.
+
+### Updating contact details
+
+The WhatsApp buttons use `https://wa.me/2348141832100?text=...` with a URL-encoded opening message. They appear three times (hero, contact section, footer). If the number or the message changes, update all three links together: the test suite checks that they match.
 
 ### Changing the portrait photograph
 
