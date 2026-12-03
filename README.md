@@ -22,7 +22,7 @@ Content rules used throughout the site:
 ## Features
 
 - Hero with name, professional title, introduction, project and contact calls to action, and GitHub link.
-- Portrait panel designed to hold a real photograph, with a monogram shown until a photograph is added.
+- Hero portrait of Johnson in his office, framed in a rounded panel with a soft sheen.
 - About section with the journey into Python and AI engineering, plus three working principles.
 - Four interactive project cards with custom SVG artwork, technology chips, contribution notes and repository links where public.
 - Skills presented as honest tiers instead of decorative progress bars.
@@ -112,20 +112,15 @@ python3 -m http.server 5173
 
 All copy lives in `index.html`, in clearly separated `<section>` blocks: `#home`, `#about`, `#projects`, `#skills`, `#education`, `#contact`.
 
-### Adding the portrait photograph
+### Changing the portrait photograph
 
-The portrait panel currently shows a monogram. To place the photograph:
+The hero portrait is `assets/img/portrait.jpg`, displayed in a fixed 4:5 frame with `object-fit: cover`.
 
-1. Add the image to `assets/img/` as `portrait.jpg` (a portrait crop, around 720 × 900, works best).
-2. In `index.html`, find the block marked `PORTRAIT` inside `.portrait-frame`.
-3. Replace the `.portrait-fallback` element with:
+1. Export the new photograph at a 4:5 ratio (for example 720 × 900) and save it as `assets/img/portrait.jpg`.
+2. Update the `width` and `height` attributes on `.portrait-img` in `index.html` to match the new file.
+3. Update the `alt` text if the description of the photograph changes.
 
-```html
-<img class="portrait-img" src="assets/img/portrait.jpg"
-     alt="Johnson Elaigwu Peter" width="720" height="900">
-```
-
-The frame, caption and layout are already styled for it, so nothing else needs to change.
+Nothing else needs to change: the frame, caption and layout adapt to whatever 4:5 image is in place.
 
 ### Project cards
 
