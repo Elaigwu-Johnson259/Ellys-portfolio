@@ -1,0 +1,29 @@
+{
+  "name": "ellys-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio for Johnson Elaigwu Peter, aspiring AI engineer and Python developer.",
+  "type": "module",
+  "homepage": "https://elaigwu-johnson259.github.io/Ellys-portfolio/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Elaigwu-Johnson259/Ellys-portfolio.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "start": "node scripts/dev-server.mjs",
+    "test": "node --test tests/site.test.mjs",
+    "check": "node --test tests/site.test.mjs"
+  },
+  "keywords": [
+    "portfolio",
+    "static-site",
+    "github-pages",
+    "accessibility"
+  ],
+  "author": "Johnson Elaigwu Peter",
+  "license": "UNLICENSED"
+}

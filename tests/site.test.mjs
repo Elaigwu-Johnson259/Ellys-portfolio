@@ -1,0 +1,189 @@
+/**
+ * Static checks for the portfolio.
+ *
+ * These run with no dependencies and no browser, so they work on any machine
+ * with Node 18 or newer:
+ *
+ *   npm test
+ *
+ * They cover the failures that actually break a deployed static site:
+ * references to missing files, dead in-page anchors, missing alt text,
+ * missing SEO metadata, broken JSON-LD, stray credentials and a sitemap that
+ * points at the wrong host.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const BASE_URL = 'https://elaigwu-johnson259.github.io/Ellys-portfolio/';
+
+const read = (path) => readFile(join(ROOT, path), 'utf8');
+const stripComments = (html) => html.replace(/<!--[\s\S]*?-->/g, '');
+
+async function exists(path) {
+  try {
+    await access(join(ROOT, path));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const PAGES = ['index.html', '404.html'];
+
+test('required files are present', async () => {
+  const required = [
+    'index.html',
+    '404.html',
+    'robots.txt',
+    'sitemap.xml',
+    'package.json',
+    'README.md',
+    'assets/css/styles.css',
+    'assets/js/main.js',
+    'assets/img/favicon.svg',
+    'assets/img/og.png',
+    'assets/fonts/inter.woff2',
+    'assets/fonts/space-grotesk.woff2',
+    'assets/fonts/instrument-serif-italic.woff2'
+  ];
+  for (const file of required) {
+    assert.equal(await exists(file), true, `missing required file: ${file}`);
+  }
+});
+
+test('every local reference resolves to a real file', async () => {
+  for (const page of PAGES) {
+    const html = stripComments(await read(page));
+    const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+    for (const ref of refs) {
+      if (/^(https?:)?\/\//.test(ref) || /^(#|mailto:|tel:|data:)/.test(ref)) continue;
+      const path = ref.replace(/^\//, '').split('?')[0].split('#')[0];
+      if (!path) continue;
+      // absolute paths are only valid when they include the project base path
+      if (ref.startsWith('/')) {
+        assert.ok(
+          ref.startsWith('/Ellys-portfolio/'),
+          `${page}: root absolute reference "${ref}" will 404 on the project Pages URL`
+        );
+        assert.equal(
+          await exists(path.replace(/^Ellys-portfolio\//, '')),
+          true,
+          `${page}: missing file for "${ref}"`
+        );
+        continue;
+      }
+      assert.equal(await exists(path), true, `${page}: missing file for "${ref}"`);
+    }
+  }
+});
+
+test('every in-page anchor has a matching id', async () => {
+  for (const page of PAGES) {
+    const html = stripComments(await read(page));
+    const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+    const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    for (const anchor of anchors) {
+      assert.equal(ids.has(anchor), true, `${page}: href="#${anchor}" has no matching id`);
+    }
+  }
+});
+
+test('images carry alt text', async () => {
+  for (const page of PAGES) {
+    const html = stripComments(await read(page));
+    const images = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+    for (const img of images) {
+      assert.match(img, /\salt="[^"]+"/, `${page}: image without alt text: ${img.slice(0, 80)}`);
+    }
+  }
+});
+
+test('index.html has the SEO and accessibility essentials', async () => {
+  const html = await read('index.html');
+  assert.match(html, /<html lang="en">/, 'html element needs lang="en"');
+  assert.match(html, /<meta name="viewport"/, 'missing viewport meta');
+  assert.match(html, /<title>[^<]{10,}<\/title>/, 'missing or too short title');
+  assert.match(html, /<meta name="description" content="[^"]{50,}"/, 'missing meta description');
+  assert.match(html, new RegExp(`<link rel="canonical" href="${BASE_URL}"`), 'canonical URL is wrong');
+  assert.match(html, /<meta property="og:title"/, 'missing og:title');
+  assert.match(html, /<meta property="og:image"/, 'missing og:image');
+  assert.match(html, /<meta name="twitter:card"/, 'missing twitter card');
+
+  const h1s = [...html.matchAll(/<h1\b/g)];
+  assert.equal(h1s.length, 1, 'page should have exactly one h1');
+});
+
+test('structured data is valid JSON', async () => {
+  const html = await read('index.html');
+  const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(match, 'missing JSON-LD block');
+  const data = JSON.parse(match[1]);
+  assert.equal(data['@type'], 'Person');
+  assert.equal(data.name, 'Johnson Elaigwu Peter');
+  assert.ok(data.url.startsWith(BASE_URL), 'JSON-LD url should point at the live site');
+});
+
+test('sitemap and robots point at the live site', async () => {
+  const sitemap = await read('sitemap.xml');
+  const robots = await read('robots.txt');
+  assert.ok(sitemap.includes(`<loc>${BASE_URL}</loc>`), 'sitemap loc is wrong');
+  assert.ok(robots.includes(`Sitemap: ${BASE_URL}sitemap.xml`), 'robots sitemap is wrong');
+});
+
+test('the site is self-contained', async () => {
+  const css = await read('assets/css/styles.css');
+  assert.equal(/@import\s+url\(\s*['"]?https?:/.test(css), false, 'CSS pulls a remote stylesheet');
+  const html = await read('index.html');
+  const remote = [...html.matchAll(/(?:href|src)="(https?:\/\/[^"]+)"/g)]
+    .map((m) => m[1])
+    .filter((url) => !url.includes('elaigwu-johnson259.github.io'));
+  for (const url of remote) {
+    assert.ok(
+      /^https:\/\/github\.com\//.test(url),
+      `unexpected external dependency: ${url}`
+    );
+  }
+});
+
+test('no credentials or secrets are committed', async () => {
+  const patterns = [
+    /sk-[A-Za-z0-9]{16,}/,
+    /AIza[0-9A-Za-z_-]{30,}/,
+    /AQ\.[A-Za-z0-9_-]{20,}/,
+    /gh[pousr]_[A-Za-z0-9]{20,}/,
+    /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
+    /(?:postgres|postgresql|mysql|mongodb(?:\+srv)?):\/\/[^\s"']+:[^\s"']+@/
+  ];
+  const files = [
+    'index.html',
+    '404.html',
+    'assets/js/main.js',
+    'assets/css/styles.css',
+    'scripts/dev-server.mjs',
+    'sitemap.xml',
+    'robots.txt'
+  ];
+  for (const file of files) {
+    const text = await read(file);
+    for (const pattern of patterns) {
+      assert.equal(pattern.test(text), false, `${file} appears to contain a credential`);
+    }
+  }
+});
+
+test('the published content stays honest', async () => {
+  const html = await read('index.html');
+  const forbidden = [/\bsenior\b/i, /\bexpert\b/i, /\badvanced proficiency\b/i, /\byears of experience\b/i];
+  for (const pattern of forbidden) {
+    assert.equal(pattern.test(html), false, `index.html overstates experience: ${pattern}`);
+  }
+  assert.match(html, /Aspiring AI Engineer/, 'professional title is missing');
+  assert.match(html, /johnpet259@gmail\.com/, 'contact email is missing');
+  assert.match(html, /github\.com\/Elaigwu-Johnson259/, 'GitHub link is missing');
+  // ELIXS is private: it must never link to a repository
+  assert.equal(/acadex-school-management/.test(html), false, 'private ELIXS repository name leaked');
+});

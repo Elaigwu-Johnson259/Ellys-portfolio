@@ -1,0 +1,179 @@
+# Ellys Portfolio
+
+The personal portfolio of **Johnson Elaigwu Peter**, an aspiring AI engineer and Python developer based in Otukpo, Benue State, Nigeria.
+
+The site is a single, hand-built page: deep navy, electric blue and violet accents, self-hosted type, and no framework, no build step and no third-party scripts. Every file in this repository is what gets served.
+
+**Live site:** https://elaigwu-johnson259.github.io/Ellys-portfolio/
+
+![Portfolio preview](assets/img/og.png)
+
+## Overview
+
+The portfolio presents four projects, an honest account of current skills, and the education record, with a single call to action: get in touch.
+
+Content rules used throughout the site:
+
+- Skills are labelled by how they are actually used: foundational, used in projects, exposure only, still learning.
+- Test counts and feature claims match what the repositories actually contain.
+- Collaborative work credits the people involved. CampusFlow links to the repository owned by Victoria Ada Abah.
+- ELIXS is private. It is described by its public features only, with no repository link and no source.
+
+## Features
+
+- Hero with name, professional title, introduction, project and contact calls to action, and GitHub link.
+- Portrait panel designed to hold a real photograph, with a monogram shown until a photograph is added.
+- About section with the journey into Python and AI engineering, plus three working principles.
+- Four interactive project cards with custom SVG artwork, technology chips, contribution notes and repository links where public.
+- Skills presented as honest tiers instead of decorative progress bars.
+- Education card and a self-directed learning card.
+- Contact section with email, phone, GitHub and a copy-to-clipboard button.
+- Sticky navigation with scroll progress, active section tracking, and a full-screen mobile menu.
+- Entrance animations, card tilt and hover states, all disabled automatically for visitors who prefer reduced motion.
+- Styled 404 page, `robots.txt`, `sitemap.xml`, Open Graph and Twitter metadata, and JSON-LD `Person` structured data.
+
+## Technology
+
+| Layer | Choice |
+| --- | --- |
+| Markup | Hand-written HTML5 |
+| Styling | CSS3, custom properties, grid, `clamp()` fluid type |
+| Behaviour | Vanilla JavaScript, about 7 KB, no libraries |
+| Type | Self-hosted variable fonts: Space Grotesk, Inter, Instrument Serif |
+| Hosting | GitHub Pages, static, no build step |
+| Tooling | Node.js 18+ for the local server and tests only |
+
+Total page weight is roughly 160 KB before the social preview image. The site makes no requests to any third party at runtime.
+
+## Project structure
+
+```
+Ellys-portfolio/
+├── index.html                 # the whole site
+├── 404.html                   # custom not-found page
+├── robots.txt
+├── sitemap.xml
+├── package.json               # scripts and engine requirement, no dependencies
+├── .nojekyll                  # serve files as-is on GitHub Pages
+├── assets/
+│   ├── css/styles.css         # design tokens, layout, components, responsive rules
+│   ├── js/main.js             # navigation, reveals, tilt, copy button
+│   ├── fonts/                 # three self-hosted woff2 files
+│   └── img/                   # favicon, social card, four project artworks
+├── scripts/
+│   └── dev-server.mjs         # zero dependency local server
+└── tests/
+    └── site.test.mjs          # static checks run by `npm test`
+```
+
+## Getting started
+
+### Requirements
+
+- Node.js 18 or newer (only for the local server and the test suite). Any static file server works.
+- Git, if you want to clone and push changes.
+
+### Install
+
+There is nothing to install. The site has no runtime or build dependencies.
+
+```bash
+git clone https://github.com/Elaigwu-Johnson259/Ellys-portfolio.git
+cd Ellys-portfolio
+```
+
+### Run locally
+
+```bash
+npm run dev
+```
+
+Then open http://localhost:5173/. To use a different port:
+
+```bash
+PORT=8080 npm run dev
+```
+
+No Node? Serve the folder with Python instead:
+
+```bash
+python3 -m http.server 5173
+```
+
+### Available scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the local static server with Pages-style 404 handling |
+| `npm test` | Runs the static checks: broken references, dead anchors, alt text, metadata, secrets |
+| `npm start` | Alias for `npm run dev` |
+
+## Editing content
+
+All copy lives in `index.html`, in clearly separated `<section>` blocks: `#home`, `#about`, `#projects`, `#skills`, `#education`, `#contact`.
+
+### Adding the portrait photograph
+
+The portrait panel currently shows a monogram. To place the photograph:
+
+1. Add the image to `assets/img/` as `portrait.jpg` (a portrait crop, around 720 × 900, works best).
+2. In `index.html`, find the block marked `PORTRAIT` inside `.portrait-frame`.
+3. Replace the `.portrait-fallback` element with:
+
+```html
+<img class="portrait-img" src="assets/img/portrait.jpg"
+     alt="Johnson Elaigwu Peter" width="720" height="900">
+```
+
+The frame, caption and layout are already styled for it, so nothing else needs to change.
+
+### Project cards
+
+Each card is an `<article class="project">` element. The first and last cards use `project-wide` for a two-column layout on desktop. Descriptions, technology chips, contribution lines and links sit inside `.project-body`.
+
+### Metadata
+
+Update `index.html` `<head>` and `sitemap.xml` together if the site ever moves. The canonical URL, Open Graph tags, Twitter tags and JSON-LD `url` field all point at the live address.
+
+## Testing
+
+```bash
+npm test
+```
+
+The suite checks that every local reference resolves to a real file, every `href="#..."` has a matching `id`, every image has alt text, the SEO metadata and structured data are valid, the sitemap matches the live URL, no credentials are committed, and the copy stays within the honest-presentation rules.
+
+The published site has also been checked in a real browser at 320, 390, 820, 1180 and 1440 pixel widths: no console errors, no failed requests, no horizontal overflow, no accessibility violations reported by axe-core, working mobile menu, working copy button, and all external links returning 200.
+
+## Deployment
+
+The site is deployed with GitHub Pages straight from this repository, with no build step:
+
+1. Repository **Settings** → **Pages**.
+2. **Source**: Deploy from a branch.
+3. **Branch**: `main`, folder `/ (root)`.
+4. Save. The site appears at https://elaigwu-johnson259.github.io/Ellys-portfolio/ within a minute or two.
+
+The `.nojekyll` file stops Pages from running Jekyll over the assets. Any push to `main` redeploys automatically.
+
+Because this is a project site rather than a `username.github.io` site, it is served from a subpath. Every link in `index.html` is relative so the site works at any path, while `404.html` uses the `/Ellys-portfolio/` prefix because Pages serves it from the project root.
+
+No custom domain is used and no paid service is required.
+
+## Accessibility and performance
+
+- Semantic landmarks, a skip link, visible focus states and labelled controls.
+- Text contrast meets WCAG AA, verified with axe-core at desktop and mobile widths.
+- Motion is reduced or removed for visitors who set `prefers-reduced-motion`.
+- Fonts are self-hosted and preloaded; project artwork is SVG, so it stays sharp and small.
+- Animations use `transform` and `opacity` only, and images below the fold load lazily.
+
+## Content and ownership
+
+Code and written content belong to Johnson Elaigwu Peter. The projects described remain the property of their respective repositories, and the private ELIXS repository is not linked from this site.
+
+## Contact
+
+- Email: johnpet259@gmail.com
+- GitHub: [@Elaigwu-Johnson259](https://github.com/Elaigwu-Johnson259)
+- Location: Otukpo, Benue State, Nigeria

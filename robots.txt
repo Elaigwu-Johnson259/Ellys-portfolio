@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elaigwu-johnson259.github.io/Ellys-portfolio/sitemap.xml

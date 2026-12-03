@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560" role="img" aria-label="Abstract artwork of ticket lanes and priority bars sorting into order">
+  <defs>
+    <linearGradient id="a3bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060a14"/><stop offset="1" stop-color="#0a1226"/>
+    </linearGradient>
+    <linearGradient id="a3bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3d7bff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="a3hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ee7ff"/><stop offset="1" stop-color="#3d7bff"/>
+    </linearGradient>
+    <radialGradient id="a3glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3d7bff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#3d7bff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="a3grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="880" height="560" fill="url(#a3bg)"/>
+  <rect width="880" height="560" fill="url(#a3grid)"/>
+  <circle cx="640" cy="180" r="230" fill="url(#a3glow)"/>
+
+  <g>
+    <rect x="96" y="150" width="560" height="66" rx="14" fill="#0e1729" stroke="#ffffff" stroke-opacity="0.10"/>
+    <rect x="118" y="170" width="26" height="26" rx="7" fill="#6ee7ff" opacity="0.75"/>
+    <rect x="162" y="174" width="196" height="8" rx="4" fill="#ffffff" opacity="0.3"/>
+    <rect x="162" y="190" width="118" height="6" rx="3" fill="#ffffff" opacity="0.14"/>
+    <rect x="470" y="172" width="150" height="8" rx="4" fill="url(#a3bar)" opacity="0.85"/>
+  </g>
+
+  <g>
+    <rect x="126" y="238" width="560" height="66" rx="14" fill="#101c33" stroke="#7ba6ff" stroke-opacity="0.42" stroke-width="1.4"/>
+    <rect x="126" y="238" width="560" height="66" rx="14" fill="none" stroke="#6ee7ff" stroke-opacity="0.1" stroke-width="5"/>
+    <rect x="148" y="258" width="26" height="26" rx="7" fill="url(#a3hot)"/>
+    <rect x="192" y="262" width="232" height="8" rx="4" fill="#ffffff" opacity="0.42"/>
+    <rect x="192" y="278" width="142" height="6" rx="3" fill="#6ee7ff" opacity="0.45"/>
+    <rect x="500" y="260" width="120" height="10" rx="5" fill="url(#a3hot)" opacity="0.95"/>
+    <rect x="500" y="278" width="76" height="6" rx="3" fill="#ffffff" opacity="0.16"/>
+  </g>
+
+  <g opacity="0.9">
+    <rect x="156" y="326" width="560" height="66" rx="14" fill="#0d1628" stroke="#ffffff" stroke-opacity="0.09"/>
+    <rect x="178" y="346" width="26" height="26" rx="7" fill="#8b5cf6" opacity="0.7"/>
+    <rect x="222" y="350" width="168" height="8" rx="4" fill="#ffffff" opacity="0.26"/>
+    <rect x="222" y="366" width="96" height="6" rx="3" fill="#ffffff" opacity="0.12"/>
+    <rect x="520" y="348" width="100" height="8" rx="4" fill="#8b5cf6" opacity="0.6"/>
+  </g>
+
+  <g opacity="0.75">
+    <rect x="186" y="414" width="560" height="66" rx="14" fill="#0b1322" stroke="#ffffff" stroke-opacity="0.07"/>
+    <rect x="208" y="434" width="26" height="26" rx="7" fill="#3d7bff" opacity="0.45"/>
+    <rect x="252" y="438" width="132" height="8" rx="4" fill="#ffffff" opacity="0.18"/>
+    <rect x="252" y="454" width="72" height="6" rx="3" fill="#ffffff" opacity="0.09"/>
+    <rect x="546" y="436" width="74" height="8" rx="4" fill="#3d7bff" opacity="0.4"/>
+  </g>
+
+  <g stroke="#6ee7ff" stroke-opacity="0.35" fill="none" stroke-width="1.3">
+    <path d="M700 271 C 748 271, 748 271, 790 271"/>
+    <path d="M776 263 L790 271 L776 279"/>
+  </g>
+  <g stroke="#8b5cf6" stroke-opacity="0.25" fill="none" stroke-width="1.2">
+    <path d="M700 359 C 740 359, 748 359, 786 359"/>
+  </g>
+
+  <g fill="#6ee7ff">
+    <circle cx="742" cy="470" r="2.2" opacity="0.7"/>
+    <circle cx="796" cy="150" r="1.8" opacity="0.5"/>
+    <circle cx="86" cy="118" r="1.8" opacity="0.45"/>
+  </g>
+</svg>
